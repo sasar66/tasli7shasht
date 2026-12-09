@@ -29,7 +29,6 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   };
 
-  // Close menus on outside click / Escape.
   useEffect(() => {
     if (!servicesOpen && !mobileMenuOpen) return;
 
@@ -66,6 +65,10 @@ export default function Navbar() {
     `rounded-xl px-4 py-3 text-base font-bold transition hover:bg-slate-900 hover:text-sky-300 ${
       active ? "bg-slate-900 text-sky-300" : "text-slate-200"
     }`;
+
+  const filteredLinks = NAV_LINKS.filter(
+    (l) => (l.href as string) !== "/" && (l.href as string) !== "/blog"
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/90 text-white backdrop-blur-md">
@@ -133,7 +136,15 @@ export default function Navbar() {
             )}
           </div>
 
-          {NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
+          <Link
+            href="/blog"
+            onClick={closeAllMenus}
+            className={desktopLink(isActive(pathname, "/blog"))}
+          >
+            المدونة
+          </Link>
+
+          {filteredLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -199,7 +210,15 @@ export default function Navbar() {
 
             <div className="my-2 border-t border-white/10" />
 
-            {NAV_LINKS.filter((l) => l.href !== "/").map((link) => (
+            <Link
+              href="/blog"
+              onClick={closeAllMenus}
+              className={mobileLink(isActive(pathname, "/blog"))}
+            >
+              المدونة
+            </Link>
+
+            {filteredLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

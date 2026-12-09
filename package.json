@@ -9,13 +9,15 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.2",
     "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^5.31.2",
     "next": "16.4.6",
     "next-sanity": "^13.5.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "sanity": "^6.28.0",
+    "sanity": "^5.31.2",
     "styled-components": "^6.7.0"
   },
   "devDependencies": {

@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { SERVICES } from "../lib/site";
+import ArticlesTicker from "../components/ArticlesTicker";
 import {
   CtaPanel,
   FaqList,
@@ -291,6 +293,10 @@ export default function HomePage() {
           وسنوضح لك الخطوات التالية.
         </p>
       </CtaPanel>
+
+      <Suspense fallback={null}>
+        <ArticlesTicker />
+      </Suspense>
     </PageContainer>
   );
 }

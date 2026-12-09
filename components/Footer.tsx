@@ -16,6 +16,14 @@ const AGENCY_URL = "https://uniquee-ws.com";
 
 const linkClass = "text-slate-300 transition hover:text-sky-300";
 
+const IMPORTANT_LINKS = [
+  ...NAV_LINKS,
+  ...(NAV_LINKS.some((item) => (item.href as string) === "/blog")
+    ? []
+    : [{ title: "المدونة", href: "/blog" }]),
+  ...LEGAL_LINKS,
+];
+
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-slate-950 text-slate-300">
@@ -58,7 +66,7 @@ export default function Footer() {
           <div className="space-y-4">
             <h2 className="text-lg font-extrabold text-white">روابط مهمة</h2>
             <ul className="space-y-2.5 text-sm sm:text-base">
-              {[...NAV_LINKS, ...LEGAL_LINKS].map((item) => (
+              {IMPORTANT_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={linkClass}>
                     {item.title}

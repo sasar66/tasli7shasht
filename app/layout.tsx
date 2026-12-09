@@ -2,10 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import { SITE_DOMAIN, SITE_NAME, getCanonicalUrl } from "../lib/site";
 import "./globals.css";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import FloatingWhatsApp from "../components/FloatingWhatsApp";
-import BackgroundVideo from "../components/BackgroundVideo";
+import LayoutShell from "../components/LayoutShell";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -48,30 +45,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <body className="min-h-screen bg-slate-950 font-sans text-white antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-sky-500 focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950"
-        >
-          تخطي إلى المحتوى
-        </a>
-
-        {/* One shared background for every page (lives in the layout, so it
-            keeps playing across navigations instead of reloading). */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(ellipse_at_top,_#0c4a6e_0%,_#020617_60%)]"
-        >
-          <BackgroundVideo src="/hero-bg.mp4" />
-          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/60 to-slate-950/85" />
-        </div>
-
-        <div className="relative z-10 flex min-h-screen flex-col">
-          <Navbar />
-          <div className="flex-1">{children}</div>
-          <Footer />
-        </div>
-
-        <FloatingWhatsApp />
+        <LayoutShell>{children}</LayoutShell>
       </body>
     </html>
   );
