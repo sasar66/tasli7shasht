@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
 import { SITE_DOMAIN, SITE_NAME, getCanonicalUrl } from "../lib/site";
@@ -45,7 +46,11 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <body className="min-h-screen bg-slate-950 font-sans text-white antialiased">
-        <LayoutShell>{children}</LayoutShell>
+        <Suspense
+          fallback={<div className="min-h-screen bg-slate-950">{children}</div>}
+        >
+          <LayoutShell>{children}</LayoutShell>
+        </Suspense>
       </body>
     </html>
   );
