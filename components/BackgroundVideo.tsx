@@ -1,15 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-/**
- * Decorative background video. It is 17 MB, so it is never part of the
- * initial page load:
- *  - skipped on phones/tablets, slow connections, Data Saver and reduced motion
- *  - otherwise attached only after the page has fully loaded (and the browser
- *    is idle), so it never competes with the real content for bandwidth.
- * Until then (or instead) a plain gradient is shown.
- */
 export default function BackgroundVideo({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement>(null);
 

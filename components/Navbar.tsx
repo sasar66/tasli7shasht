@@ -93,7 +93,6 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop */}
         <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 lg:flex">
           <Link href="/" onClick={closeAllMenus} className={desktopLink(pathname === "/")}>
             الرئيسية
@@ -165,7 +164,6 @@ export default function Navbar() {
           </a>
         </nav>
 
-        {/* Mobile toggle */}
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -184,7 +182,6 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Mobile menu */}
       {mobileMenuOpen && (
         <nav
           id="mobile-menu"

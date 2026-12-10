@@ -8,17 +8,10 @@ import {
   whatsappLink,
 } from "../lib/site";
 
-/*
- * Shared building blocks so every page uses the same spacing, colors and
- * components. Accent rule: sky = information (badges, numbers, links),
- * emerald = WhatsApp / contact actions only.
- */
-
 function cx(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
 
-/* ---------- Buttons ---------- */
 
 const BUTTON_BASE =
   "inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-extrabold transition sm:text-base";
@@ -92,8 +85,6 @@ export function ContactButtons({
   );
 }
 
-/* ---------- Typography ---------- */
-
 export function Badge({
   children,
   tone = "sky",
@@ -127,7 +118,6 @@ export function SectionHeading({
   title: string;
   description?: ReactNode;
   tone?: "sky" | "emerald";
-  /** drop the bottom margin (when the heading isn't followed by a grid) */
   flush?: boolean;
   className?: string;
 }) {
@@ -154,9 +144,6 @@ export function NumberBadge({ value }: { value: number }) {
   );
 }
 
-/* ---------- Layout ---------- */
-
-/** Page content wrapper: same width and vertical rhythm on every page. */
 export function PageContainer({
   children,
   narrow = false,
@@ -176,8 +163,6 @@ export function PageContainer({
     </main>
   );
 }
-
-/** Glass panel that wraps a page section. */
 export function Panel({
   children,
   id,
@@ -199,8 +184,6 @@ export function Panel({
     </section>
   );
 }
-
-/** Inner card used inside panels. */
 export const cardStyles =
   "rounded-2xl border border-white/10 bg-slate-950/70 p-5 transition hover:border-sky-400/40 sm:p-6";
 
@@ -255,9 +238,6 @@ export function FramedImage({
     </div>
   );
 }
-
-/* ---------- Page sections ---------- */
-
 export function PageHero({
   badge,
   title,
@@ -327,7 +307,6 @@ export function ReviewCard({
   );
 }
 
-/** Accessible accordion built on <details>, so it needs no client JS. */
 export function FaqList({
   items,
   defaultOpenFirst = true,
@@ -360,8 +339,6 @@ export function FaqList({
     </div>
   );
 }
-
-/** Closing call-to-action, identical on every page. */
 export function CtaPanel({
   badge = "تواصل مباشر وحجز سريع",
   title,

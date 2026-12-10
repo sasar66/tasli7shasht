@@ -39,7 +39,6 @@ export default async function ArticlesTicker() {
     return null;
   }
 
-  // تكرار الكروت عند قلة العدد لضمان استمرار الحركة بسلاسة على الشاشات العريضة بدون فراغات
   const repeatedPosts =
     posts.length < 4 ? [...posts, ...posts, ...posts] : posts;
 
@@ -80,7 +79,6 @@ export default async function ArticlesTicker() {
         </div>
       </div>
 
-      {/* مسار الكروت المتحرك */}
       <div
         dir="ltr"
         className="articles-cards-wrapper relative -mx-4 overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] sm:mx-0"
@@ -91,7 +89,6 @@ export default async function ArticlesTicker() {
             { "--cards-duration": `${durationSeconds}s` } as React.CSSProperties
           }
         >
-          {/* المجموعة الأولى */}
           <div className="flex shrink-0 items-stretch gap-5 px-2.5">
             {repeatedPosts.map((post, idx) => (
               <ArticleSlideCard
@@ -101,7 +98,6 @@ export default async function ArticlesTicker() {
             ))}
           </div>
 
-          {/* المجموعة الثانية المطابقة لاستمرار الحركة الدائرية */}
           <div
             aria-hidden="true"
             className="flex shrink-0 items-stretch gap-5 px-2.5"
@@ -134,7 +130,6 @@ function ArticleSlideCard({
       tabIndex={hiddenFromTab ? -1 : undefined}
       className="group flex w-[300px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-xl backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-sky-400/60 hover:shadow-[0_18px_40px_-12px_rgba(14,165,233,0.3)] sm:w-[360px]"
     >
-      {/* الصورة البارزة */}
       <div className="relative h-48 w-full overflow-hidden bg-slate-800 sm:h-52">
         {post.mainImage?.asset ? (
           <Image
@@ -152,7 +147,6 @@ function ArticleSlideCard({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
       </div>
 
-      {/* محتوى الكارت */}
       <div className="flex flex-1 flex-col p-5">
         {post.publishedAt && (
           <time className="mb-2 text-xs font-bold text-sky-400">

@@ -13,8 +13,6 @@ export default function LayoutShell({
 }) {
   const pathname = usePathname();
   const isStudio = pathname?.startsWith("/studio");
-
-  // لوحة تحكم Sanity: شاشة كاملة بدون Navbar أو Footer أو واتساب وبألوان واضحة
   if (isStudio) {
     return (
       <div dir="ltr" className="h-screen w-screen overflow-hidden bg-white text-slate-900">
@@ -23,7 +21,6 @@ export default function LayoutShell({
     );
   }
 
-  // باقي صفحات الموقع: نفس التصميم الأصلي بالكامل
   return (
     <>
       <a
