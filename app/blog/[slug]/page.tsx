@@ -16,7 +16,10 @@ import ArticlesTicker from '@/components/ArticlesTicker'
 
 interface PostDetail {
   title: string
+  seoTitle?: string
   excerpt?: string
+  metaDescription?: string
+  keywords?: string[]
   mainImage?: {
     asset?: { _ref: string }
     alt?: string
@@ -40,7 +43,10 @@ interface SidebarPost {
 
 const POST_QUERY = `*[_type == "post" && slug.current == $slug][0] {
   title,
+  seoTitle,
   excerpt,
+  metaDescription,
+  keywords,
   mainImage,
   publishedAt,
   contentMode,
@@ -81,16 +87,28 @@ export async function generateMetadata({
     return { title: 'المقال غير موجود' }
   }
 
+  const metaTitle = post.seoTitle?.trim() || post.title
+  const metaDescription =
+    post.metaDescription?.trim() || post.excerpt?.trim() || post.title
+  const ogImage = post.mainImage?.asset
+    ? urlFor(post.mainImage).width(1200).height(630).url()
+    : undefined
+
   return {
-    title: post.title,
-    description: post.excerpt || post.title,
+    title: metaTitle,
+    description: metaDescription,
+    ...(post.keywords && post.keywords.length > 0 && { keywords: post.keywords }),
     openGraph: {
-      title: post.title,
-      description: post.excerpt || post.title,
+      title: metaTitle,
+      description: metaDescription,
       type: 'article',
-      ...(post.mainImage?.asset && {
-        images: [urlFor(post.mainImage).width(1200).height(630).url()],
-      }),
+      ...(ogImage && { images: [ogImage] }),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: metaTitle,
+      description: metaDescription,
+      ...(ogImage && { images: [ogImage] }),
     },
   }
 }

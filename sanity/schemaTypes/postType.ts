@@ -83,6 +83,35 @@ export const postType = defineType({
       rows: 22,
       hidden: ({ document }) => document?.contentMode !== 'html',
     }),
+    defineField({
+      name: 'seoTitle',
+      title: 'عنوان السيو (SEO Title)',
+      type: 'string',
+      description:
+        'العنوان الذي يظهر في نتائج بحث جوجل (يفضّل 50 إلى 60 حرفاً). إذا تُرك فارغاً سيُستخدم عنوان المقال تلقائياً.',
+      validation: (Rule) =>
+        Rule.max(65).warning('يفضّل ألا يتجاوز عنوان السيو 60 حرفاً حتى لا يُقتطع في جوجل.'),
+    }),
+    defineField({
+      name: 'metaDescription',
+      title: 'وصف السيو (Meta Description)',
+      type: 'text',
+      rows: 3,
+      description:
+        'الوصف المختصر الذي يظهر أسفل العنوان في جوجل (يفضّل 140 إلى 160 حرفاً). إذا تُرك فارغاً سيُستخدم الوصف المختصر للمقال.',
+      validation: (Rule) =>
+        Rule.max(165).warning('يفضّل ألا يتجاوز وصف السيو 160 حرفاً لظهور مثالي في نتائج البحث.'),
+    }),
+    defineField({
+      name: 'keywords',
+      title: 'الكلمات المفتاحية (Keywords)',
+      type: 'array',
+      of: [{ type: 'string' }],
+      options: {
+        layout: 'tags',
+      },
+      description: 'اكتب الكلمة المفتاحية ثم اضغط Enter لإضافتها كـ Tag.',
+    }),
   ],
   preview: {
     select: {
