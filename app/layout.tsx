@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     type: "website",
     images: ["/hero-side.webp"],
   },
+  verification: {
+    google: "WxdjAtp9QqCIuaFXgHaWXP1oPeJaHK4bdt6dwYKvh9M",
+  },
 };
 
 export const viewport: Viewport = {
