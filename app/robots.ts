@@ -1,5 +1,15 @@
-User-agent: *
-Disallow: /studio/
-Disallow: /api/
+import type { MetadataRoute } from 'next'
+import { SITE_DOMAIN } from '@/lib/site'
+export default function robots(): MetadataRoute.Robots {
+  const baseUrl = SITE_DOMAIN.replace(/\/$/, '')
 
-Sitemap: https://tasli7shasht.com/sitemap.xml
+  return {
+    rules: [
+      {
+        userAgent: '*',
+        disallow: ['/studio/', '/api/'],
+      },
+    ],
+    sitemap: `${baseUrl}/sitemap.xml`,
+  }
+}
