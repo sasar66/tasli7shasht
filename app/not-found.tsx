@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { PageContainer, Panel, WhatsAppButton, buttonStyles } from "../components/ui";
+import { PageContainer, Panel, WhatsAppButton, buttonStyles } from "@/components/ui";
+import SiteChrome from "@/components/SiteChrome";
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <PageContainer narrow>
       <Panel className="space-y-5 text-center">
         <p className="text-6xl font-extrabold text-sky-400">404</p>
@@ -20,5 +22,6 @@ export default function NotFound() {
         </div>
       </Panel>
     </PageContainer>
+    </SiteChrome>
   );
 }

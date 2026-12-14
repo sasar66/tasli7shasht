@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   images: {
+    // Serve AVIF (fallback WebP) and never generate images wider than the
+    // largest place they are shown (1200px hero). Without this, Next.js adds
+    // widths up to 3840px to every srcset.
+    formats: ["image/avif", "image/webp"],
+    deviceSizes: [640, 828, 1080, 1200],
+    imageSizes: [96, 128, 256, 400],
+    minimumCacheTTL: 2678400, // 31 days
     remotePatterns: [
       {
         protocol: "https",

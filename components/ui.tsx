@@ -7,6 +7,8 @@ import {
   WHATSAPP_DISPLAY,
   whatsappLink,
 } from "../lib/site";
+import { faqSchema } from "../lib/schema";
+import JsonLd from "./JsonLd";
 
 function cx(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
@@ -316,6 +318,7 @@ export function FaqList({
 }) {
   return (
     <div className="space-y-3">
+      <JsonLd data={faqSchema(items)} />
       {items.map((item, index) => (
         <details
           key={item.question}

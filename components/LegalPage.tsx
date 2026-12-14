@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CtaPanel, PageContainer, PageHero, Panel } from "./ui";
+import JsonLd from "./JsonLd";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export interface LegalSection {
   title: string;
@@ -8,12 +10,15 @@ export interface LegalSection {
 
 export default function LegalPage({
   badge,
+  path,
   title,
   intro,
   sections,
   cta,
 }: {
   badge: string;
+  /** URL path of this page, for the breadcrumb schema */
+  path: string;
   title: string;
   intro: string;
   sections: LegalSection[];
@@ -25,6 +30,7 @@ export default function LegalPage({
 }) {
   return (
     <PageContainer narrow>
+      <JsonLd data={breadcrumbSchema([{ name: title, path }])} />
       <PageHero badge={badge} title={title}>
         <p>{intro}</p>
       </PageHero>

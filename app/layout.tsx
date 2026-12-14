@@ -1,9 +1,7 @@
-import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
-import { SITE_DOMAIN, SITE_NAME, getCanonicalUrl } from "../lib/site";
+import { SITE_DOMAIN, SITE_NAME } from "@/lib/site";
 import "./globals.css";
-import LayoutShell from "../components/LayoutShell";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -15,18 +13,20 @@ const HOME_TITLE = "صيانة وتصليح شاشات التلفزيون وتر
 const HOME_DESCRIPTION =
   "خدمات صيانة وتصليح شاشات LED و LCD و Smart وتركيب دش وضبط إشارة وتركيب كاميرات مراقبة وتفعيل اشتراكات IPTV بوضوح واحترافية وتواصل مباشر عبر واتساب.";
 
+/*
+ * Site-wide defaults only. No `alternates.canonical` here on purpose: a
+ * canonical set in the root layout is inherited by every page that doesn't
+ * set its own, which pointed all blog posts at the home page. Each page sets
+ * its own canonical instead.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_DOMAIN),
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   applicationName: SITE_NAME,
-  alternates: {
-    canonical: getCanonicalUrl("/"),
-  },
   openGraph: {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    url: getCanonicalUrl("/"),
     siteName: SITE_NAME,
     locale: "ar_EG",
     type: "website",
@@ -49,11 +49,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={cairo.variable}>
       <body className="min-h-screen bg-slate-950 font-sans text-white antialiased">
-        <Suspense
-          fallback={<div className="min-h-screen bg-slate-950">{children}</div>}
-        >
-          <LayoutShell>{children}</LayoutShell>
-        </Suspense>
+        {children}
       </body>
     </html>
   );
