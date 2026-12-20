@@ -73,10 +73,11 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/90 text-white backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-        <Link href="/" onClick={closeAllMenus} className="flex items-center gap-3">
+        <Link href="/" title={`${SITE_NAME} — الصفحة الرئيسية`} onClick={closeAllMenus} className="flex items-center gap-3">
           <Image
             src="/logo.webp"
             alt={SITE_NAME}
+            title={SITE_NAME}
             width={56}
             height={56}
             unoptimized
@@ -94,7 +95,7 @@ export default function Navbar() {
         </Link>
 
         <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 lg:flex">
-          <Link href="/" onClick={closeAllMenus} className={desktopLink(pathname === "/")}>
+          <Link href="/" title="الرئيسية" onClick={closeAllMenus} className={desktopLink(pathname === "/")}>
             الرئيسية
           </Link>
 
@@ -123,6 +124,7 @@ export default function Navbar() {
                   <Link
                     key={service.href}
                     href={service.href}
+                    title={service.title}
                     onClick={closeAllMenus}
                     className={`block rounded-xl px-4 py-2.5 text-base font-bold transition hover:bg-slate-800 hover:text-sky-300 ${
                       isActive(pathname, service.href) ? "text-sky-300" : "text-slate-200"
@@ -137,6 +139,7 @@ export default function Navbar() {
 
           <Link
             href="/blog"
+            title="المدونة"
             onClick={closeAllMenus}
             className={desktopLink(isActive(pathname, "/blog"))}
           >
@@ -147,6 +150,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
+              title={link.title}
               onClick={closeAllMenus}
               className={desktopLink(isActive(pathname, link.href))}
             >
@@ -156,6 +160,7 @@ export default function Navbar() {
 
           <a
             href={whatsappLink()}
+            title="تواصل معنا عبر واتساب"
             target="_blank"
             rel="noopener noreferrer"
             className="ms-3 rounded-xl bg-emerald-500 px-5 py-2.5 text-base font-extrabold text-slate-950 transition hover:bg-emerald-400"
@@ -189,7 +194,7 @@ export default function Navbar() {
           className="max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-white/10 bg-slate-950 px-4 py-4 lg:hidden"
         >
           <div className="flex flex-col gap-1">
-            <Link href="/" onClick={closeAllMenus} className={mobileLink(pathname === "/")}>
+            <Link href="/" title="الرئيسية" onClick={closeAllMenus} className={mobileLink(pathname === "/")}>
               الرئيسية
             </Link>
 
@@ -198,6 +203,7 @@ export default function Navbar() {
               <Link
                 key={service.href}
                 href={service.href}
+                title={service.title}
                 onClick={closeAllMenus}
                 className={mobileLink(isActive(pathname, service.href))}
               >
@@ -209,6 +215,7 @@ export default function Navbar() {
 
             <Link
               href="/blog"
+              title="المدونة"
               onClick={closeAllMenus}
               className={mobileLink(isActive(pathname, "/blog"))}
             >
@@ -219,6 +226,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                title={link.title}
                 onClick={closeAllMenus}
                 className={mobileLink(isActive(pathname, link.href))}
               >
@@ -228,6 +236,7 @@ export default function Navbar() {
 
             <a
               href={whatsappLink()}
+              title="تواصل معنا عبر واتساب"
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeAllMenus}

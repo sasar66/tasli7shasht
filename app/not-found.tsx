@@ -15,7 +15,7 @@ export default function NotFound() {
           الرابط الذي فتحته غير صحيح أو تم نقله. يمكنك العودة للرئيسية أو التواصل معنا مباشرة.
         </p>
         <div className="flex flex-wrap justify-center gap-3 pt-2">
-          <Link href="/" className={buttonStyles.primary}>
+          <Link href="/" title="العودة للرئيسية" className={buttonStyles.primary}>
             العودة للرئيسية
           </Link>
           <WhatsAppButton />

@@ -30,10 +30,11 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 md:py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <Link href="/" className="flex items-center gap-3">
+            <Link href="/" title={`${SITE_NAME} — الصفحة الرئيسية`} className="flex items-center gap-3">
               <Image
                 src="/logo.webp"
                 alt={SITE_NAME}
+                title={SITE_NAME}
                 width={56}
                 height={56}
                 unoptimized
@@ -55,7 +56,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm sm:text-base">
               {SERVICES.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
+                  <Link href={item.href} title={item.title} className={linkClass}>
                     {item.title}
                   </Link>
                 </li>
@@ -68,7 +69,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm sm:text-base">
               {IMPORTANT_LINKS.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
+                  <Link href={item.href} title={item.title} className={linkClass}>
                     {item.title}
                   </Link>
                 </li>
@@ -84,6 +85,7 @@ export default function Footer() {
             <div className="space-y-3">
               <a
                 href={whatsappLink()}
+                title="تواصل معنا عبر واتساب"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-bold text-emerald-300 transition hover:bg-emerald-500/20"
@@ -93,6 +95,7 @@ export default function Footer() {
               </a>
               <a
                 href={PHONE_HREF}
+                title="اتصل بنا"
                 className="flex items-center justify-between rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-3 text-sm font-bold text-sky-300 transition hover:bg-sky-500/20"
               >
                 <span>اتصال هاتفي</span>
@@ -112,6 +115,7 @@ export default function Footer() {
               href={AGENCY_URL}
               target="_blank"
               rel="noopener noreferrer"
+              title="تصميم وتطوير الموقع — uniquee-ws.com"
               className="font-bold text-sky-400 underline-offset-4 transition hover:text-sky-300 hover:underline"
             >
               uniquee-ws.com

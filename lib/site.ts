@@ -65,6 +65,7 @@ export const SERVICES = [
 
 export const NAV_LINKS = [
   { title: "الرئيسية", href: "/" },
+  { title: "المناطق", href: "/areas" },
   { title: "من نحن", href: "/about" },
   { title: "تواصل معنا", href: "/contact" },
 ] as const;

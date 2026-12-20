@@ -183,6 +183,7 @@ export default function TvRepairPage() {
                 <Image
                   src={card.image}
                   alt={card.alt}
+                  title={card.alt}
                   fill
                   sizes="(min-width: 768px) 33vw, 100vw"
                   className="object-cover"

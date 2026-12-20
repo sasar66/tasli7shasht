@@ -60,6 +60,7 @@ export default function ContactPage() {
 
           <a
             href={whatsappLink("مرحبًا، أرغب في التواصل بخصوص حجز خدمة صيانة أو تركيب.")}
+            title="تواصل معنا عبر واتساب"
             target="_blank"
             rel="noopener noreferrer"
             className="block rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 transition hover:bg-emerald-500/20"
@@ -72,6 +73,7 @@ export default function ContactPage() {
 
           <a
             href={PHONE_HREF}
+            title="اتصل بنا"
             className="block rounded-2xl border border-sky-400/30 bg-sky-500/10 p-4 transition hover:bg-sky-500/20"
           >
             <div className="text-sm font-semibold text-sky-300">اتصال هاتفي</div>
@@ -104,7 +106,7 @@ export default function ContactPage() {
         />
         <div className="grid gap-4 sm:grid-cols-2">
           {SERVICES.map((item) => (
-            <Link key={item.href} href={item.href} className={`${cardStyles} block`}>
+            <Link key={item.href} href={item.href} title={item.title} className={`${cardStyles} block`}>
               <h3 className="text-lg font-extrabold text-white">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 {item.description}

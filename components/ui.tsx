@@ -43,6 +43,7 @@ export function WhatsAppButton({
   return (
     <a
       href={whatsappLink(message)}
+      title="تواصل معنا عبر واتساب"
       target="_blank"
       rel="noopener noreferrer"
       className={cx(buttonStyles.whatsapp, className)}
@@ -54,7 +55,7 @@ export function WhatsAppButton({
 
 export function PhoneButton({ className }: { className?: string }) {
   return (
-    <a href={PHONE_HREF} className={cx(buttonStyles.phone, className)}>
+    <a href={PHONE_HREF} title={`اتصل بنا على ${PHONE_DISPLAY}`} className={cx(buttonStyles.phone, className)}>
       اتصال: <span dir="ltr">{PHONE_DISPLAY}</span>
     </a>
   );
@@ -230,6 +231,7 @@ export function FramedImage({
         <Image
           src={src}
           alt={alt}
+          title={alt}
           fill
           loading={eager ? "eager" : "lazy"}
           fetchPriority={eager ? "high" : "auto"}
@@ -376,7 +378,7 @@ export function CtaPanel({
 
 export function BackToServicesLink() {
   return (
-    <Link href="/#services" className={buttonStyles.ghost}>
+    <Link href="/#services" title="كل خدمات الصيانة والتركيب" className={buttonStyles.ghost}>
       كل الخدمات
     </Link>
   );

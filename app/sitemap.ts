@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { cacheLife } from 'next/cache'
 import { client } from '@/sanity/lib/client'
+import { AREAS } from '@/lib/areas'
 import {
   LEGAL_LINKS,
   NAV_LINKS,
@@ -87,6 +88,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.4,
       })
     }
+  }
+
+  // صفحات المناطق
+  for (const area of AREAS) {
+    const url = `${baseUrl}/areas/${area.slug}`
+    entries.set(url, {
+      url,
+      lastModified: new Date(area.updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    })
   }
 
   // 6. جميع مقالات المدونة المنشورة من Sanity

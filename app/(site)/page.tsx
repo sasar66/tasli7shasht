@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES, getCanonicalUrl } from "@/lib/site";
 import ArticlesTicker from "@/components/ArticlesTicker";
+import AreasSlider from "@/components/AreasSlider";
 import {
   CtaPanel,
   FaqList,
@@ -157,7 +158,7 @@ export default function HomePage() {
         }}
         actions={
           <div className="flex flex-wrap items-center gap-3">
-            <a href="#services" className={buttonStyles.primary}>
+            <a href="#services" title="استعرض الخدمات" className={buttonStyles.primary}>
               استعرض الخدمات
             </a>
             <WhatsAppButton />
@@ -189,7 +190,7 @@ export default function HomePage() {
                   {service.tag}
                 </span>
                 <h3 className="text-xl font-extrabold text-white">
-                  <Link href={service.href} className="transition hover:text-sky-300">
+                  <Link href={service.href} title={service.title} className="transition hover:text-sky-300">
                     {service.title}
                   </Link>
                 </h3>
@@ -199,7 +200,7 @@ export default function HomePage() {
               </div>
 
               <div className="mt-6 flex flex-col gap-2.5">
-                <Link href={service.href} className={buttonStyles.ghost}>
+                <Link href={service.href} title={`تفاصيل ${service.title}`} className={buttonStyles.ghost}>
                   التفاصيل
                 </Link>
                 <WhatsAppButton
@@ -212,6 +213,8 @@ export default function HomePage() {
           ))}
         </div>
       </Panel>
+
+      <AreasSlider />
 
       <Panel id="portfolio">
         <SectionHeading
@@ -239,6 +242,7 @@ export default function HomePage() {
               </div>
               <Link
                 href={item.href}
+                title={item.title}
                 className="mt-5 text-sm font-bold text-sky-400 transition hover:text-sky-300"
               >
                 المزيد عن {item.category} ←

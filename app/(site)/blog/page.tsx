@@ -66,6 +66,7 @@ export default async function BlogPage() {
             <Link
               key={post._id}
               href={`/blog/${post.slug.current}`}
+              title={post.title}
               className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 transition duration-300 hover:-translate-y-1 hover:border-sky-400/50 hover:shadow-lg hover:shadow-sky-500/10"
             >
               {post.mainImage?.asset ? (
@@ -73,6 +74,7 @@ export default async function BlogPage() {
                   <Image
                     src={urlFor(post.mainImage).width(800).height(475).url()}
                     alt={post.mainImage.alt || post.title}
+                    title={post.mainImage.alt || post.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                     className="object-cover transition duration-500 group-hover:scale-105"

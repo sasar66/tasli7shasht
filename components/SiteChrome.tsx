@@ -13,6 +13,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
       <AnalyticsNoScript />
       <a
         href="#main"
+        title="تخطي إلى المحتوى الرئيسي"
         className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[60] focus:rounded-xl focus:bg-sky-500 focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950"
       >
         تخطي إلى المحتوى

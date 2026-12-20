@@ -1,8 +1,8 @@
 /**
  * Schema.org structured data (JSON-LD) builders.
- * Service area / address are intentionally left out for now — they will be
- * added once the service regions are decided.
+ * The site-wide business has no address; each area page adds its own branches.
  */
+import type { Area } from "./areas/types";
 import {
   PHONE_HREF,
   SERVICES,
@@ -149,4 +149,36 @@ export function blogPostingSchema(post: {
     publisher: { "@id": BUSINESS_ID },
     isPartOf: { "@id": WEBSITE_ID },
   };
+}
+
+/** An area page: one LocalBusiness per physical branch + breadcrumb. */
+export function areaSchema(area: Area): JsonLdObject[] {
+  const url = getCanonicalUrl(`/areas/${area.slug}`);
+  const branches = area.branches.map((branch, i) => ({
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ElectronicsRepairShop"],
+    "@id": `${url}#branch${area.branches.length > 1 ? `-${i + 1}` : ""}`,
+    name: `${SITE_NAME} — ${area.name}${area.branches.length > 1 ? ` (الفرع ${i === 0 ? "الأول" : "الثاني"})` : ""}`,
+    description: area.metaDescription,
+    url,
+    image: `${BASE}${area.image?.src ?? "/hero-side.webp"}`,
+    telephone: PHONE_HREF.replace("tel:", ""),
+    parentOrganization: { "@id": BUSINESS_ID },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: branch.address,
+      addressLocality: area.name,
+      addressRegion: area.region ?? "القاهرة",
+      addressCountry: "EG",
+    },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.mapQuery)}`,
+    areaServed: area.coverage.map((place) => ({ "@type": "Place", name: place })),
+  }));
+  return [
+    ...branches,
+    breadcrumbSchema([
+      { name: "المناطق", path: "/areas" },
+      { name: area.name, path: `/areas/${area.slug}` },
+    ]),
+  ];
 }

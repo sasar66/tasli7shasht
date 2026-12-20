@@ -164,6 +164,7 @@ const portableTextComponents: PortableTextComponents = {
     link: ({ children, value }) => (
       <a
         href={value?.href}
+        title={value?.title || undefined}
         target="_blank"
         rel="noopener noreferrer"
         className="text-sky-400 underline hover:text-sky-300"
@@ -180,6 +181,7 @@ const portableTextComponents: PortableTextComponents = {
           <Image
             src={urlFor(value).width(900).url()}
             alt={value.alt || ''}
+            title={value.alt || undefined}
             width={900}
             height={500}
             className="h-auto w-full object-cover"
@@ -244,7 +246,7 @@ export default async function PostPage({
       />
       <div className="mx-auto max-w-6xl px-4">
         <nav className="mb-6 text-sm text-slate-400">
-          <Link href="/blog" className="transition hover:text-sky-400">
+          <Link href="/blog" title="المدونة" className="transition hover:text-sky-400">
             ← العودة إلى المدونة
           </Link>
         </nav>
@@ -271,6 +273,7 @@ export default async function PostPage({
                 <Image
                   src={urlFor(post.mainImage).width(1200).height(650).url()}
                   alt={post.mainImage.alt || post.title}
+                  title={post.mainImage.alt || post.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 760px"
                   className="object-cover"
@@ -304,6 +307,7 @@ export default async function PostPage({
                   </h2>
                   <Link
                     href="/blog"
+                    title="المدونة"
                     className="text-xs font-bold text-sky-400 transition hover:text-sky-300"
                   >
                     الكل ←
@@ -315,6 +319,7 @@ export default async function PostPage({
                     <Link
                       key={item._id}
                       href={`/blog/${item.slug.current}`}
+                      title={item.title}
                       className="group flex items-center gap-3.5 rounded-xl border border-transparent bg-slate-950/60 p-2.5 transition hover:border-sky-400/40 hover:bg-slate-800/80"
                     >
                       <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-slate-800">
@@ -322,6 +327,7 @@ export default async function PostPage({
                           <Image
                             src={urlFor(item.mainImage).width(240).height(180).url()}
                             alt={item.mainImage.alt || item.title}
+                            title={item.mainImage.alt || item.title}
                             fill
                             sizes="80px"
                             className="object-cover transition duration-300 group-hover:scale-105"
@@ -363,6 +369,7 @@ export default async function PostPage({
               </p>
               <a
                 href={whatsappLink()}
+                title="تواصل معنا عبر واتساب"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-extrabold text-slate-950 transition hover:bg-emerald-400"

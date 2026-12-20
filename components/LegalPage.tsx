@@ -59,6 +59,7 @@ export default function LegalPage({
           تواصل معنا مباشرة عبر واتساب أو الهاتف، أو اطّلع على{" "}
           <Link
             href={cta.related.href}
+            title={cta.related.title}
             className="font-bold text-sky-300 underline underline-offset-4 hover:text-sky-200"
           >
             {cta.related.title}

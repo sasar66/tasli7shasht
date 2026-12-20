@@ -73,7 +73,7 @@ export default async function ArticlesTicker() {
         />
 
         <div className="mb-6 shrink-0">
-          <Link href="/blog" className={buttonStyles.ghost}>
+          <Link href="/blog" title="كل مقالات المدونة" className={buttonStyles.ghost}>
             عرض جميع المقالات ←
           </Link>
         </div>
@@ -126,6 +126,7 @@ function ArticleSlideCard({
   return (
     <Link
       href={`/blog/${post.slug.current}`}
+      title={post.title}
       dir="rtl"
       tabIndex={hiddenFromTab ? -1 : undefined}
       className="group flex w-[300px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-xl backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-sky-400/60 hover:shadow-[0_18px_40px_-12px_rgba(14,165,233,0.3)] sm:w-[360px]"
@@ -135,6 +136,7 @@ function ArticleSlideCard({
           <Image
             src={urlFor(post.mainImage).width(720).height(420).url()}
             alt={post.mainImage.alt || post.title}
+            title={post.mainImage.alt || post.title}
             fill
             sizes="(max-width: 640px) 300px, 360px"
             className="object-cover transition duration-500 group-hover:scale-105"
