@@ -274,7 +274,7 @@ export function PageHero({
             src={image.src}
             alt={image.alt}
             eager
-            className="h-72 sm:h-96"
+            className="aspect-video"
           />
         </div>
       )}
