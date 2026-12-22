@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Area } from "@/lib/areas";
+import { PHONE_DISPLAY } from "@/lib/site";
 
 export default function AreaCard({
   area,
@@ -14,7 +15,7 @@ export default function AreaCard({
   return (
     <Link
       href={`/areas/${area.slug}`}
-      title={`صيانة شاشات وتركيب دش وكاميرات في ${area.name}`}
+      title={`تصليح شاشات في ${area.name} | ${PHONE_DISPLAY}`}
       tabIndex={tabIndex}
       className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950/70 transition hover:-translate-y-1 hover:border-sky-400/50 ${className}`}
     >
@@ -38,7 +39,7 @@ export default function AreaCard({
         </div>
       )}
 
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <span
@@ -51,18 +52,18 @@ export default function AreaCard({
               </svg>
             </span>
             <h3 className="text-xl font-extrabold text-white transition group-hover:text-sky-300">
-              {area.name}
+              تصليح شاشات في {area.name}
             </h3>
           </div>
-          <p className="text-sm leading-relaxed text-slate-300">{area.cardText}</p>
-          <p className="text-xs font-semibold leading-relaxed text-slate-400">
+          <p className="text-lg font-extrabold text-sky-300">
+            <span className="sr-only">رقم الهاتف: </span>
+            📞 <span dir="ltr">{PHONE_DISPLAY}</span>
+          </p>
+          <p className="text-sm font-semibold leading-relaxed text-slate-300">
             📍 {area.branches[0]?.address}
             {area.branches.length > 1 && " — وفرع تاني في المنطقة"}
           </p>
         </div>
-        <span className="mt-5 text-sm font-extrabold text-sky-400">
-          خدماتنا في {area.name} ←
-        </span>
       </div>
     </Link>
   );
