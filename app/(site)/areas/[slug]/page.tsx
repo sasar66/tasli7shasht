@@ -18,7 +18,7 @@ import AreaCard from "@/components/AreaCard";
 import { AREAS, getArea, getNearbyAreas } from "@/lib/areas";
 import { areaSearchFaqs, areaSearchSections } from "@/lib/areas/seo";
 import { areaSchema } from "@/lib/schema";
-import { SERVICES, getCanonicalUrl } from "@/lib/site";
+import { PHONE_DISPLAY, SERVICES, getCanonicalUrl } from "@/lib/site";
 
 export function generateStaticParams() {
   return AREAS.map((area) => ({ slug: area.slug }));
@@ -100,6 +100,11 @@ export default async function AreaPage({
           />
         }
       >
+        <p>
+          <strong className="text-white">تصليح شاشات في {area.name}</strong> لكل الماركات:
+          سامسونج و LG وتوشيبا وتورنيدو وجاك و ATA ويونيون اير، في البيت أو في الفرع. اتصل
+          أو ابعت واتساب على <span dir="ltr">{PHONE_DISPLAY}</span>
+        </p>
         {area.heroIntro.map((p) => (
           <p key={p}>{p}</p>
         ))}
@@ -291,6 +296,21 @@ function AreaSectionPanel({
             </InfoCard>
           ))}
         </div>
+      )}
+      {section.links && (
+        <ul className="mt-6 flex flex-wrap gap-2.5">
+          {section.links.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                title={l.label}
+                className="inline-block rounded-full border border-sky-400/25 bg-sky-500/10 px-4 py-2 text-sm font-bold text-sky-200 transition hover:border-sky-300 hover:text-white"
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
     </Panel>
   );

@@ -16,6 +16,8 @@ export interface AreaSection {
   heading: string;
   paragraphs: string[];
   bullets?: { title: string; text: string }[];
+  /** internal links shown under the section, e.g. to brand pages */
+  links?: { href: string; label: string }[];
 }
 
 export interface AreaBranch {

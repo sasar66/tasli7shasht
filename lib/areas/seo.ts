@@ -9,6 +9,7 @@
  * كل فقرة ليها أكتر من صياغة، وكل منطقة بتاخد صياغة حسب الـ slug، علشان صفحات
  * المناطق متطلعش نسخة من بعض. ممنوع هنا: أسعار أو مدد ضمان أو أرقام مش حقيقية.
  */
+import { BRANDS } from "../brands";
 import { PHONE_DISPLAY } from "../site";
 import type { Area, AreaSection } from "./types";
 
@@ -73,6 +74,11 @@ export function areaSearchSections(area: Area): AreaSection[] {
       },
     ],
   };
+
+  brands.links = BRANDS.map((b) => ({
+    href: `/tv-repair/${b.slug}`,
+    label: `صيانة شاشات ${b.name}`,
+  }));
 
   const faults: AreaSection = {
     heading: pick(area, "faults-h", [

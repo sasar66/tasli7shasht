@@ -20,6 +20,7 @@ import ezbetElNakhl from "./ezbet-el-nakhl";
 import matariya from "./matariya";
 import helmeyetElZaytoun from "./helmeyet-el-zaytoun";
 import hadayekElKobba from "./hadayek-el-kobba";
+import abbasiya from "./abbasiya";
 import zawyaElHamra from "./zawya-el-hamra";
 import sharabia from "./sharabia";
 import shubraMasr from "./shubra-masr";
@@ -57,6 +58,7 @@ export const AREAS: Area[] = [
   matariya,
   helmeyetElZaytoun,
   hadayekElKobba,
+  abbasiya,
   zawyaElHamra,
   sharabia,
   shubraMasr,
