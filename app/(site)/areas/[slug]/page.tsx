@@ -16,6 +16,7 @@ import {
 } from "@/components/ui";
 import AreaCard from "@/components/AreaCard";
 import { AREAS, getArea, getNearbyAreas } from "@/lib/areas";
+import { areaSearchFaqs, areaSearchSections } from "@/lib/areas/seo";
 import { areaSchema } from "@/lib/schema";
 import { SERVICES, getCanonicalUrl } from "@/lib/site";
 
@@ -61,6 +62,8 @@ export default async function AreaPage({
   const whatsappMessage = `مرحبًا، أنا من ${area.name} وأرغب في الاستفسار عن خدمة صيانة / تركيب.`;
   const [firstSection, ...restSections] = area.sections;
   const nearby = getNearbyAreas(area);
+  const searchSections = areaSearchSections(area);
+  const faqs = [...area.faqs, ...areaSearchFaqs(area)];
 
   return (
     <PageContainer>
@@ -186,7 +189,7 @@ export default async function AreaPage({
         </div>
       </Panel>
 
-      {restSections.map((section) => (
+      {[...restSections, ...searchSections].map((section) => (
         <AreaSectionPanel key={section.heading} section={section} />
       ))}
 
@@ -246,7 +249,7 @@ export default async function AreaPage({
           badge="أسئلة شائعة"
           title={`أسئلة أهل ${area.name} عن الصيانة والتركيب`}
         />
-        <FaqList items={area.faqs} />
+        <FaqList items={faqs} />
       </Panel>
 
       <CtaPanel title={area.ctaTitle} message={whatsappMessage}>
