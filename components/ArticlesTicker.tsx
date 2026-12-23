@@ -135,7 +135,7 @@ function ArticleSlideCard({
         {post.mainImage?.asset ? (
           <Image
             src={urlFor(post.mainImage).width(720).height(420).url()}
-            alt={post.mainImage.alt || post.title}
+            alt={post.mainImage.alt?.trim() || post.title}
             title={post.mainImage.alt || post.title}
             fill
             sizes="(max-width: 640px) 300px, 360px"

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: getCanonicalUrl("/iptv-subscriptions"),
     locale: "ar_EG",
     type: "website",
+    images: ["/iptv-benefit.webp"],
   },
 };
 

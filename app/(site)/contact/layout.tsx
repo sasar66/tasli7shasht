@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: getCanonicalUrl("/contact"),
     locale: "ar_EG",
     type: "website",
+    images: ["/hero-side.webp"],
   },
 };
 

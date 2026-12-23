@@ -142,7 +142,10 @@ export async function generateMetadata({
   }
 }
 
-const portableTextComponents: PortableTextComponents = {
+/** Body renderers. `postTitle` is the alt/title fallback for inline images
+ * the editor left without alt text (an empty alt is flagged by SEO crawlers). */
+function makePortableTextComponents(postTitle: string): PortableTextComponents {
+  return {
   block: {
     // the post title is the page's only <h1>; an "H1" chosen in the editor becomes <h2>
     h1: ({ children }) => (
@@ -176,12 +179,13 @@ const portableTextComponents: PortableTextComponents = {
   types: {
     image: ({ value }) => {
       if (!value?.asset) return null
+      const alt = value.alt?.trim() || postTitle
       return (
         <div className="my-6 overflow-hidden rounded-xl border border-slate-800">
           <Image
             src={urlFor(value).width(900).url()}
-            alt={value.alt || ''}
-            title={value.alt || undefined}
+            alt={alt}
+            title={alt}
             width={900}
             height={500}
             className="h-auto w-full object-cover"
@@ -190,6 +194,7 @@ const portableTextComponents: PortableTextComponents = {
       )
     },
   },
+  }
 }
 
 const articleStyles =
@@ -272,7 +277,7 @@ export default async function PostPage({
               <div className="relative mb-10 h-72 w-full overflow-hidden rounded-2xl border border-slate-800 md:h-96">
                 <Image
                   src={urlFor(post.mainImage).width(1200).height(650).url()}
-                  alt={post.mainImage.alt || post.title}
+                  alt={post.mainImage.alt?.trim() || post.title}
                   title={post.mainImage.alt || post.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 760px"
@@ -291,7 +296,7 @@ export default async function PostPage({
               <div className={articleStyles}>
                 <PortableText
                   value={post.body || []}
-                  components={portableTextComponents}
+                  components={makePortableTextComponents(post.title)}
                 />
               </div>
             )}
@@ -326,7 +331,7 @@ export default async function PostPage({
                         {item.mainImage?.asset ? (
                           <Image
                             src={urlFor(item.mainImage).width(240).height(180).url()}
-                            alt={item.mainImage.alt || item.title}
+                            alt={item.mainImage.alt?.trim() || item.title}
                             title={item.mainImage.alt || item.title}
                             fill
                             sizes="80px"

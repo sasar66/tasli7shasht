@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: getCanonicalUrl("/cameras-installation"),
     locale: "ar_EG",
     type: "website",
+    images: ["/camera-1.webp"],
   },
 };
 

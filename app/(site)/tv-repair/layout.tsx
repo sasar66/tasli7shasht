@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: getCanonicalUrl("/tv-repair"),
     locale: "ar_EG",
     type: "website",
+    images: ["/tv-unique-1.webp"],
   },
 };
 

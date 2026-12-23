@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: getCanonicalUrl("/dish-installation"),
     locale: "ar_EG",
     type: "website",
+    images: ["/dish-1.webp"],
   },
 };
 

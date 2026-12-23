@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: getCanonicalUrl("/warranty-terms"),
     locale: "ar_EG",
     type: "website",
+    images: ["/hero-side.webp"],
   },
 };
 

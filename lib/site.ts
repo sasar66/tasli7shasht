@@ -20,6 +20,10 @@ export function getCanonicalUrl(path: string = "/"): string {
 
 export const WHATSAPP_NUMBER = "201028974974";
 export const WHATSAPP_DISPLAY = "01028974974";
+export const HOME_TITLE = "صيانة وتصليح شاشات التلفزيون وتركيب دش وكاميرات و IPTV";
+export const HOME_DESCRIPTION =
+  "خدمات صيانة وتصليح شاشات LED و LCD و Smart وتركيب دش وضبط إشارة وتركيب كاميرات مراقبة وتفعيل اشتراكات IPTV بوضوح واحترافية وتواصل مباشر عبر واتساب.";
+
 export const PHONE_DISPLAY = "01024856600";
 export const PHONE_HREF = "tel:+201024856600";
 

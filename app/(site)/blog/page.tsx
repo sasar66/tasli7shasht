@@ -8,10 +8,21 @@ import { getCanonicalUrl } from '@/lib/site'
 import JsonLd from '@/components/JsonLd'
 import { breadcrumbSchema } from '@/lib/schema'
 
+const BLOG_TITLE = 'المدونة وأحدث المقالات'
+const BLOG_DESCRIPTION = 'مقالات وأدلة تقنية متخصصة ونصائح عملية للصيانة والإصلاح.'
+
 export const metadata: Metadata = {
-  title: 'المدونة وأحدث المقالات',
-  description: 'مقالات وأدلة تقنية متخصصة ونصائح عملية للصيانة والإصلاح.',
+  title: BLOG_TITLE,
+  description: BLOG_DESCRIPTION,
   alternates: { canonical: getCanonicalUrl('/blog') },
+  openGraph: {
+    title: BLOG_TITLE,
+    description: BLOG_DESCRIPTION,
+    url: getCanonicalUrl('/blog'),
+    type: 'website',
+    locale: 'ar_EG',
+    images: ['/hero-side.webp'],
+  },
 }
 
 interface PostItem {
@@ -73,7 +84,7 @@ export default async function BlogPage() {
                 <div className="relative h-52 w-full overflow-hidden bg-slate-800">
                   <Image
                     src={urlFor(post.mainImage).width(800).height(475).url()}
-                    alt={post.mainImage.alt || post.title}
+                    alt={post.mainImage.alt?.trim() || post.title}
                     title={post.mainImage.alt || post.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"

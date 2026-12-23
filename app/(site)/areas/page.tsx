@@ -26,6 +26,7 @@ export const metadata: Metadata = {
     url: getCanonicalUrl("/areas"),
     type: "website",
     locale: "ar_EG",
+    images: ["/areas/ain-shams.webp"],
   },
 };
 

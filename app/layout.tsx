@@ -1,17 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { Cairo } from "next/font/google";
-import { SITE_DOMAIN, SITE_NAME } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_DOMAIN, SITE_NAME } from "@/lib/site";
 import "./globals.css";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
   variable: "--font-cairo",
-  display: "swap",
+  // "optional": no late swap from the fallback font, so Arabic text never
+  // re-wraps after load (that swap was the main CLS source on mobile).
+  display: "optional",
 });
 
-const HOME_TITLE = "صيانة وتصليح شاشات التلفزيون وتركيب دش وكاميرات و IPTV";
-const HOME_DESCRIPTION =
-  "خدمات صيانة وتصليح شاشات LED و LCD و Smart وتركيب دش وضبط إشارة وتركيب كاميرات مراقبة وتفعيل اشتراكات IPTV بوضوح واحترافية وتواصل مباشر عبر واتساب.";
 
 /*
  * Site-wide defaults only. No `alternates.canonical` here on purpose: a

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SERVICES, getCanonicalUrl } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, SERVICES, getCanonicalUrl } from "@/lib/site";
 import ArticlesTicker from "@/components/ArticlesTicker";
 import AreasSlider from "@/components/AreasSlider";
 import BrandsSlider from "@/components/BrandsSlider";
@@ -21,6 +21,14 @@ import {
 
 export const metadata: Metadata = {
   alternates: { canonical: getCanonicalUrl("/") },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: getCanonicalUrl("/"),
+    type: "website",
+    locale: "ar_EG",
+    images: ["/hero-side.webp"],
+  },
 };
 
 const ADVANTAGES = [
