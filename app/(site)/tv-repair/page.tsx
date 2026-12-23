@@ -11,10 +11,9 @@ import {
   Panel,
   ReviewCard,
   SectionHeading,
-  cardStyles,
 } from "@/components/ui";
 import Image from "next/image";
-import Link from "next/link";
+import BrandCard from "@/components/BrandCard";
 import { BRANDS } from "@/lib/brands";
 
 const WHATSAPP_MESSAGE =
@@ -176,22 +175,9 @@ export default function TvRepairPage() {
           title="صيانة شاشات التلفزيون حسب الماركة"
           description="اختار ماركة شاشتك وهتلاقي أشهر أعطالها وحلها، وعناوين كل فروعنا."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {BRANDS.map((brand) => (
-            <Link
-              key={brand.slug}
-              href={`/tv-repair/${brand.slug}`}
-              title={`صيانة شاشات تلفزيون ${brand.name}`}
-              className={`${cardStyles} block`}
-            >
-              <h3 className="text-lg font-extrabold text-white">
-                صيانة شاشات {brand.name}
-              </h3>
-              <p className="mt-1 text-xs font-bold text-sky-300">
-                {brand.latin}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{brand.cardText}</p>
-            </Link>
+            <BrandCard key={brand.slug} brand={brand} />
           ))}
         </div>
       </Panel>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SERVICES, getCanonicalUrl } from "@/lib/site";
 import ArticlesTicker from "@/components/ArticlesTicker";
 import AreasSlider from "@/components/AreasSlider";
+import BrandsSlider from "@/components/BrandsSlider";
 import {
   CtaPanel,
   FaqList,
@@ -215,6 +216,8 @@ export default function HomePage() {
       </Panel>
 
       <AreasSlider />
+
+      <BrandsSlider />
 
       <Panel id="portfolio">
         <SectionHeading

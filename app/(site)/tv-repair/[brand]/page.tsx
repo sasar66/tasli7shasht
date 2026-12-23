@@ -49,7 +49,7 @@ export async function generateMetadata({
       url,
       type: "website",
       locale: "ar_EG",
-      images: ["/hero-side.webp"],
+      images: [brand.image?.src ?? "/hero-side.webp"],
     },
   };
 }
@@ -112,6 +112,7 @@ export default async function BrandPage({
 
       <PageHero
         badge={`صيانة شاشات ${brand.latin}`}
+        image={brand.image}
         title={title}
         actions={
           <ContactButtons message={whatsappMessage} whatsappLabel={`اطلب فني ${brand.name}`} />
