@@ -98,7 +98,7 @@ const GUIDE_LINKS = [
     title: "موسوعة موديلات الشاشات",
     text: "اقرا رقم الموديل واعرف نوع الشاشة وإضاءتها.",
   },
-  ...ARTICLES.map((a) => ({ href: a.path, title: a.name, text: a.cardText })),
+  ...ARTICLES.filter((a) => !a.path.startsWith("/home-repair/")).map((a) => ({ href: a.path, title: a.name, text: a.cardText })),
 ];
 
 const COMMON_TV_FAULTS = [

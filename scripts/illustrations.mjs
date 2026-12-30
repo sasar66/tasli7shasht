@@ -222,6 +222,40 @@ ${["Samsung", "LG", "Toshiba", "Tornado"].map((s, i) => { const x = 90 + i * 265
     const cells = parts.map(([p, m], i) => { const cx = x + ws[i] / 2, c = colors[i], out = `<rect x="${x}" y="250" width="${ws[i]}" height="120" rx="18" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="4"/>${text(cx, 334, p, 62, "#fff")}<path d="M${cx} 380 v42" stroke="${c}" stroke-width="5"/>${text(cx, 466, m, 32, c)}`; x += ws[i] + 16; return out; }).join("");
     return [`models-${slug}`, page(`<ellipse cx="600" cy="320" rx="600" ry="300" fill="url(#glow)"/><rect x="60" y="80" width="1080" height="500" rx="30" fill="#0f172a" fill-opacity=".8" stroke="#475569" stroke-width="4"/>${text(600, 175, brand, 60, "#fff")}${cells}${Array.from({ length: 46 }, (_, i) => `<rect x="${430 + i * 7.5}" y="510" width="${1 + (i * 7) % 5}" height="42" fill="#94a3b8"/>`).join("")}`)];
   })),
+  // one image per area page in /home-repair/<slug>
+  ...Object.fromEntries([
+    ["heliopolis", "مصر الجديدة", "#fbbf24", "bolt"], ["new-nozha", "النزهة الجديدة", "#38bdf8", "wifi"],
+    ["sheraton", "شيراتون", "#a78bfa", "plane"], ["nasr-city", "مدينة نصر", "#34d399", "tower"],
+    ["gardenia", "جاردينيا", "#f472b6", "tools"], ["first-settlement", "التجمع الأول", "#34d399", "house"],
+    ["fifth-settlement", "التجمع الخامس", "#38bdf8", "shield"], ["rehab", "الرحاب", "#f87171", "ball"],
+    ["obour", "العبور", "#fb923c", "sun"], ["shorouk", "الشروق", "#facc15", "sunrise"],
+    ["madinaty", "مدينتي", "#34d399", "box"], ["dokki", "الدقي", "#a78bfa", "clock"],
+    ["mohandessin", "المهندسين", "#fb923c", "cup"], ["mokattam", "المقطم", "#38bdf8", "storm"],
+  ].map(([slug, name, c, icon], i) => {
+    const st = `fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"`;
+    const cloud = `<path d="M-60 20 a34 34 0 0 1 8 -66 a46 46 0 0 1 86 -8 a36 36 0 0 1 22 74Z" fill="${c}"/>`;
+    const rays = (a, b) => Array.from({ length: b }, (_, k) => `<path d="M0 -58 V-80" ${st} transform="rotate(${a + k * 45})"/>`).join("");
+    const icons = {
+      bolt: `<path d="M16 -78 L-44 16 H0 L-16 78 L46 -18 H4Z" fill="${c}"/>`, wifi: wifi(c), tools: wrench(c),
+      plane: `<path d="M0 -84 q16 14 14 46 l66 42 v20 l-66 -20 l-4 40 l22 18 v14 l-32 -10 l-32 10 v-14 l22 -18 l-4 -40 l-66 20 v-20 l66 -42 q-2 -32 14 -46Z" fill="${c}"/>`,
+      tower: [[-70, -20, 42], [-22, -78, 46], [30, -46, 42]].map(([x, y, w]) => `<rect x="${x}" y="${y}" width="${w}" height="${76 - y}" rx="4" fill="${c}"/>` + [0, 1, 2].map((r) => `<rect x="${x + 9}" y="${y + 14 + r * 24}" width="${w - 18}" height="9" fill="#0f172a"/>`).join("")).join(""),
+      house: `<path d="M0 -76 L82 -6 H58 V70 H-58 V-6 H-82Z" fill="${c}"/><rect x="-16" y="20" width="32" height="50" fill="#0f172a"/>`,
+      shield: `<path d="M0 -80 L66 -54 V6 Q62 58 0 84 Q-62 58 -66 6 V-54Z" ${st}/><path d="M-28 2 L-6 26 L32 -22" ${st}/>`,
+      ball: `<circle r="62" fill="#fff"/><path d="M0 -26 L25 -8 L15 21 H-15 L-25 -8Z M0 -62 V-26 M25 -8 L59 -19 M15 21 L36 50 M-15 21 L-36 50 M-25 -8 L-59 -19" fill="#0f172a" stroke="#0f172a" stroke-width="6"/>`,
+      sun: `<circle r="40" fill="${c}"/>${rays(0, 8)}`,
+      sunrise: `<path d="M-40 30 a40 40 0 0 1 80 0Z" fill="${c}"/><g transform="translate(0 30)">${rays(-90, 5)}</g><path d="M-84 52 H84" ${st}/>`,
+      box: `<path d="M-66 -34 L0 -66 L66 -34 V40 L0 74 L-66 40Z M-66 -34 L0 -2 L66 -34 M0 -2 V74" ${st}/>`,
+      clock: `<circle r="66" ${st}/><path d="M0 -36 V0 L26 18" ${st}/>`,
+      cup: `<path d="M-56 -26 H36 V30 a34 34 0 0 1 -34 34 H-22 a34 34 0 0 1 -34 -34Z" fill="${c}"/><path d="M38 -10 h14 a20 20 0 0 1 0 42 h-14 M-30 -46 q-12 -16 0 -32 M8 -46 q-12 -16 0 -32" ${st}/>`,
+      storm: `${cloud}<path d="M8 26 L-20 60 H4 L-8 88" fill="none" stroke="#facc15" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>`,
+    };
+    const flip = i % 2, tx = flip ? 560 : 90, ix = flip ? 290 : 910;
+    return [`home-${slug}`, page(`<ellipse cx="${tx + 275}" cy="290" rx="430" ry="290" fill="url(#glow)"/>
+${tv(tx, 110, 550, 315, scene(550, 315))}
+<circle cx="${ix}" cy="235" r="135" fill="#0f172a" stroke="${c}" stroke-width="6"/><g transform="translate(${ix} 235)">${icons[icon]}</g>
+<path d="M${ix} 400 a34 34 0 0 1 34 34 q0 24 -34 60 q-34 -36 -34 -60 a34 34 0 0 1 34 -34Z" fill="${c}"/><circle cx="${ix}" cy="434" r="13" fill="#0f172a"/>
+${text(ix, 565, name, 56, "#fff")}${pill(tx + 275, 548, "تصليح في البيت", c, 280)}`, c)];
+  })),
 };
 
 await Promise.all(

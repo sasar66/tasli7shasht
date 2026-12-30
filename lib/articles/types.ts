@@ -35,6 +35,8 @@ export interface Article {
   sections: ArticleSection[];
   /** which price column to show */
   price?: "led" | "panel" | "both";
+  /** limits the price table to these sizes */
+  sizes?: number[];
   priceTitle?: string;
   priceNote?: string;
   showBranches?: boolean;

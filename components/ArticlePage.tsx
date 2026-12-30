@@ -16,7 +16,7 @@ import {
   buttonStyles,
   cardStyles,
 } from "@/components/ui";
-import type { Article } from "@/lib/articles";
+import { articlesIn, type Article } from "@/lib/articles";
 import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { PHONE_DISPLAY } from "@/lib/site";
 
@@ -24,6 +24,11 @@ import { PHONE_DISPLAY } from "@/lib/site";
 export default function ArticlePage({ article }: { article: Article }) {
   const message = article.message ?? `مرحبًا، عندي مشكلة: ${article.name}. الماركة والمقاس: `;
   const columns = article.table?.columns ?? ["اللي شايفه", "السبب الأقرب", "الحل"];
+
+  const homeAreas = article.path === "/home-repair" ? articlesIn("home-repair") : [];
+  const parent = article.path.startsWith("/home-repair/")
+    ? { name: "تصليح في المنزل", path: "/home-repair" }
+    : { name: "تصليح شاشات", path: "/tv-repair" };
 
   return (
     <PageContainer>
@@ -37,7 +42,7 @@ export default function ArticlePage({ article }: { article: Article }) {
             updatedAt: article.updatedAt,
           }),
           breadcrumbSchema([
-            { name: "تصليح شاشات", path: "/tv-repair" },
+            parent,
             { name: article.name, path: article.path },
           ]),
         ]}
@@ -47,7 +52,7 @@ export default function ArticlePage({ article }: { article: Article }) {
         <ol className="flex flex-wrap items-center gap-2">
           <li><Link href="/" title="الرئيسية" className="hover:text-sky-300">الرئيسية</Link></li>
           <li aria-hidden="true">/</li>
-          <li><Link href="/tv-repair" title="تصليح شاشات" className="hover:text-sky-300">تصليح شاشات</Link></li>
+          <li><Link href={parent.path} title={parent.name} className="hover:text-sky-300">{parent.name}</Link></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" className="text-slate-200">{article.name}</li>
         </ol>
@@ -134,7 +139,7 @@ export default function ArticlePage({ article }: { article: Article }) {
       {article.price && (
         <Panel id="prices">
           <SectionHeading badge="الأسعار" title={article.priceTitle ?? `تكلفة إصلاح عطل: ${article.name}`} description={article.priceNote} />
-          <PriceTable show={article.price} />
+          <PriceTable show={article.price} sizes={article.sizes} />
           <p className="mt-4 text-sm leading-relaxed text-slate-400">
             الأسعار استرشادية، والسعر النهائي بيتحدد بعد الفحص وقبل ما نبدأ. شوف{" "}
             <Link href="/prices" title="أسعار تصليح الشاشات" className="text-sky-300 underline-offset-4 hover:underline">
@@ -142,6 +147,20 @@ export default function ArticlePage({ article }: { article: Article }) {
             </Link>
             .
           </p>
+        </Panel>
+      )}
+
+      {homeAreas.length > 0 && (
+        <Panel id="areas">
+          <SectionHeading badge="حسب المنطقة" title="اختار منطقتك وشوف تفاصيل الزيارة" />
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {homeAreas.map((a) => (
+              <Link key={a.path} href={a.path} title={a.name} className={`${cardStyles} block`}>
+                <h3 className="text-lg font-extrabold text-white">{a.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-300">{a.cardText}</p>
+              </Link>
+            ))}
+          </div>
         </Panel>
       )}
 
