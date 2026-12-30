@@ -5,6 +5,7 @@ import { HOME_DESCRIPTION, HOME_TITLE, SERVICES, getCanonicalUrl } from "@/lib/s
 import ArticlesTicker from "@/components/ArticlesTicker";
 import AreasSlider from "@/components/AreasSlider";
 import BrandsSlider from "@/components/BrandsSlider";
+import LocalSlider from "@/components/LocalSlider";
 import {
   CtaPanel,
   FaqList,
@@ -224,6 +225,14 @@ export default function HomePage() {
       </Panel>
 
       <AreasSlider />
+
+      <LocalSlider service="faults" />
+
+      <LocalSlider service="dish" />
+
+      <LocalSlider service="cameras" />
+
+      <LocalSlider service="iptv" />
 
       <BrandsSlider />
 
