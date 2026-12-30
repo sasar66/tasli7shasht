@@ -15,9 +15,12 @@ import {
   cardStyles,
 } from "@/components/ui";
 import AreaCard from "@/components/AreaCard";
+import PriceTable from "@/components/PriceTable";
 import { AREAS, getArea, getNearbyAreas } from "@/lib/areas";
+import { getAreaBoost } from "@/lib/areas/boost";
 import { areaSearchFaqs, areaSearchSections } from "@/lib/areas/seo";
 import { areaSchema } from "@/lib/schema";
+import { PRICES_YEAR } from "@/lib/prices";
 import { PHONE_DISPLAY, SERVICES, getCanonicalUrl } from "@/lib/site";
 
 export function generateStaticParams() {
@@ -63,7 +66,8 @@ export default async function AreaPage({
   const [firstSection, ...restSections] = area.sections;
   const nearby = getNearbyAreas(area);
   const searchSections = areaSearchSections(area);
-  const faqs = [...area.faqs, ...areaSearchFaqs(area)];
+  const boost = getAreaBoost(area.slug);
+  const faqs = [...(boost?.faqs ?? []), ...area.faqs, ...areaSearchFaqs(area)];
 
   return (
     <PageContainer>
@@ -157,6 +161,25 @@ export default async function AreaPage({
       })}
 
       {firstSection && <AreaSectionPanel section={firstSection} />}
+
+      {boost && (
+        <Panel id="prices">
+          <SectionHeading
+            badge="الأسعار"
+            title={`أسعار تصليح الشاشات في ${area.name} ${PRICES_YEAR}`}
+            description={boost.priceNote}
+          />
+          <PriceTable sizes={boost.sizes} />
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/prices" title="كل أسعار تصليح الشاشات" className={buttonStyles.ghost}>كل المقاسات والأسعار</Link>
+            <Link href="/prices/calculator" title="حاسبة أسعار التصليح" className={buttonStyles.ghost}>حاسبة الأسعار</Link>
+          </div>
+        </Panel>
+      )}
+
+      {boost?.sections.map((section) => (
+        <AreaSectionPanel key={section.heading} section={section} />
+      ))}
 
       <Panel>
         <SectionHeading

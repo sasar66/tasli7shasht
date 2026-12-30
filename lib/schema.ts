@@ -151,6 +151,31 @@ export function blogPostingSchema(post: {
   };
 }
 
+/** A guide page built in code (prices, faults). Blog posts use blogPostingSchema. */
+export function articleSchema(page: {
+  path: string;
+  title: string;
+  description: string;
+  image: string;
+  updatedAt: string;
+}): JsonLdObject {
+  const url = getCanonicalUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    mainEntityOfPage: url,
+    headline: page.title,
+    description: page.description,
+    image: [`${BASE}${page.image}`],
+    dateModified: page.updatedAt,
+    inLanguage: "ar",
+    author: { "@id": BUSINESS_ID },
+    publisher: { "@id": BUSINESS_ID },
+    isPartOf: { "@id": WEBSITE_ID },
+  };
+}
+
 /** An area page: one LocalBusiness per physical branch + breadcrumb. */
 export function areaSchema(area: Area): JsonLdObject[] {
   const url = getCanonicalUrl(`/areas/${area.slug}`);

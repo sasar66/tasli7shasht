@@ -3,6 +3,9 @@ import { cacheLife } from 'next/cache'
 import { client } from '@/sanity/lib/client'
 import { AREAS } from '@/lib/areas'
 import { BRANDS } from '@/lib/brands'
+import { ARTICLES } from '@/lib/articles'
+import { MODELS_CHECKED_AT, MODEL_BRANDS } from '@/lib/models'
+import { PRICES_UPDATED_AT } from '@/lib/prices'
 import {
   LEGAL_LINKS,
   NAV_LINKS,
@@ -108,6 +111,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.set(url, {
       url,
       lastModified: now,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    })
+  }
+
+  // صفحات الأسعار والحاسبة
+  for (const path of ['/prices', '/prices/calculator']) {
+    const url = `${baseUrl}${path}`
+    entries.set(url, {
+      url,
+      lastModified: new Date(PRICES_UPDATED_AT),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    })
+  }
+
+  // موسوعة الموديلات
+  for (const path of ['/tv-models', ...MODEL_BRANDS.map((m) => `/tv-models/${m.slug}`)]) {
+    const url = `${baseUrl}${path}`
+    entries.set(url, {
+      url,
+      lastModified: new Date(MODELS_CHECKED_AT),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    })
+  }
+
+  // صفحات الأعطال والأدلة وتفاصيل الأسعار والخدمة المنزلية
+  for (const article of ARTICLES) {
+    const url = `${baseUrl}${article.path}`
+    entries.set(url, {
+      url,
+      lastModified: new Date(article.updatedAt),
       changeFrequency: 'monthly',
       priority: 0.85,
     })

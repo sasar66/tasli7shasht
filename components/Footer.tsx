@@ -18,6 +18,10 @@ const linkClass = "text-slate-300 transition hover:text-sky-300";
 
 const IMPORTANT_LINKS = [
   ...NAV_LINKS,
+  { title: "أسعار تصليح الشاشات", href: "/prices" },
+  { title: "حاسبة الأسعار", href: "/prices/calculator" },
+  { title: "تصليح شاشات في المنزل", href: "/home-repair" },
+  { title: "موسوعة موديلات الشاشات", href: "/tv-models" },
   ...(NAV_LINKS.some((item) => (item.href as string) === "/blog")
     ? []
     : [{ title: "المدونة", href: "/blog" }]),

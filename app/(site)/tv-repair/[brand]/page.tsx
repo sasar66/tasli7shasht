@@ -12,9 +12,11 @@ import {
   PageHero,
   Panel,
   SectionHeading,
+  buttonStyles,
   cardStyles,
 } from "@/components/ui";
 import { BRANDS, brandCommonSections, getBrand } from "@/lib/brands";
+import { getModelBrand } from "@/lib/models";
 import type { AreaSection } from "@/lib/areas";
 import { BUSINESS_ID, breadcrumbSchema } from "@/lib/schema";
 import { PHONE_DISPLAY, getCanonicalUrl } from "@/lib/site";
@@ -66,6 +68,7 @@ export default async function BrandPage({
   const url = getCanonicalUrl(`/tv-repair/${brand.slug}`);
   const title = brandTitle(brand.name, brand.latin);
   const whatsappMessage = `مرحبًا، عندي شاشة ${brand.name} محتاجة صيانة.`;
+  const models = getModelBrand(brand.slug);
   const others = BRANDS.filter((b) => b.slug !== brand.slug);
 
   const schema = [
@@ -126,6 +129,15 @@ export default async function BrandPage({
       {[...brand.sections, ...brandCommonSections(brand)].map((section) => (
         <SectionPanel key={section.heading} section={section} />
       ))}
+
+      {models && (
+        <Panel>
+          <SectionHeading badge="موسوعة الموديلات" title={`اعرف موديل شاشة ${brand.name} عندك`} description={models.cardText} />
+          <Link href={`/tv-models/${models.slug}`} title={models.h1} className={buttonStyles.ghost}>
+            موديلات شاشات {brand.name}
+          </Link>
+        </Panel>
+      )}
 
       <Panel id="branches">
         <SectionHeading

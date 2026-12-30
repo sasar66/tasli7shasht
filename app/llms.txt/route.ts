@@ -1,5 +1,7 @@
 import { cacheLife } from 'next/cache'
 import { client } from '@/sanity/lib/client'
+import { ARTICLES } from '@/lib/articles'
+import { MODEL_BRANDS } from '@/lib/models'
 import {
   LEGAL_LINKS,
   PHONE_DISPLAY,
@@ -53,6 +55,13 @@ async function buildLlmsContent(): Promise<string> {
       (service) =>
         `- [${service.title}](${baseUrl}${service.href}): ${service.description}`
     ),
+    '',
+    '## الأسعار والأعطال',
+    `- [أسعار تصليح الشاشات](${baseUrl}/prices): أسعار استرشادية لتغيير الليدات والبانلات حسب المقاس بالجنيه المصري.`,
+    `- [حاسبة أسعار التصليح](${baseUrl}/prices/calculator): تقدير التكلفة حسب المقاس ونوع العطل.`,
+    ...ARTICLES.map((a) => `- [${a.name}](${baseUrl}${a.path}): ${a.quickAnswer}`),
+    `- [موسوعة موديلات الشاشات](${baseUrl}/tv-models): إزاي تعرف موديل الشاشة ونوع إضاءتها`,
+    ...MODEL_BRANDS.map((m) => `- [${m.h1}](${baseUrl}/tv-models/${m.slug}): ${m.quickAnswer}`),
     '',
     '## المدونة والأدلة التقنية',
     `- [جميع مقالات المدونة](${baseUrl}/blog): شروحات هندسية وأدلة تشخيص أعطال الشاشات والأنظمة الذكية.`,

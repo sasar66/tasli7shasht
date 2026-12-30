@@ -11,10 +11,13 @@ import {
   Panel,
   ReviewCard,
   SectionHeading,
+  cardStyles,
 } from "@/components/ui";
 import Image from "next/image";
 import BrandCard from "@/components/BrandCard";
 import { BRANDS } from "@/lib/brands";
+import { ARTICLES } from "@/lib/articles";
+import Link from "next/link";
 
 const WHATSAPP_MESSAGE =
   "مرحبًا، أرغب في الاستفسار عن خدمة تصليح شاشات التلفزيون.";
@@ -77,6 +80,25 @@ const UNIQUE_TV_CARDS = [
     description:
       "قناة تواصل مباشرة عبر واتساب والهاتف لشرح العطل، وإرسال صورة أو فيديو للمشكلة عند الحاجة، وتنسيق المواعيد بسهولة.",
   },
+];
+
+const GUIDE_LINKS = [
+  {
+    href: "/prices",
+    title: "أسعار تصليح الشاشات 2027",
+    text: "جدول أسعار تغيير الليدات والبانلات لكل المقاسات.",
+  },
+  {
+    href: "/prices/calculator",
+    title: "حاسبة أسعار التصليح",
+    text: "اختار المقاس والعطل واعرف التكلفة التقريبية فورًا.",
+  },
+  {
+    href: "/tv-models",
+    title: "موسوعة موديلات الشاشات",
+    text: "اقرا رقم الموديل واعرف نوع الشاشة وإضاءتها.",
+  },
+  ...ARTICLES.map((a) => ({ href: a.path, title: a.name, text: a.cardText })),
 ];
 
 const COMMON_TV_FAULTS = [
@@ -229,6 +251,18 @@ export default function TvRepairPage() {
             <InfoCard key={fault.title} title={fault.title} index={idx + 1}>
               {fault.description}
             </InfoCard>
+          ))}
+        </div>
+      </Panel>
+
+      <Panel id="guides">
+        <SectionHeading badge="الأسعار والأعطال" title="اعرف التكلفة والسبب قبل ما تتصل" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {GUIDE_LINKS.map((g) => (
+            <Link key={g.href} href={g.href} title={g.title} className={`${cardStyles} block`}>
+              <h3 className="text-lg font-extrabold text-white">{g.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">{g.text}</p>
+            </Link>
           ))}
         </div>
       </Panel>
