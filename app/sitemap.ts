@@ -3,6 +3,7 @@ import { cacheLife } from 'next/cache'
 import { client } from '@/sanity/lib/client'
 import { AREAS } from '@/lib/areas'
 import { BRANDS } from '@/lib/brands'
+import { LOCAL_UPDATED_AT, allLocalPages } from '@/lib/local'
 import {
   LEGAL_LINKS,
   NAV_LINKS,
@@ -97,6 +98,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.set(url, {
       url,
       lastModified: new Date(area.updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    })
+  }
+
+  // صفحات الخدمة حسب المنطقة
+  for (const page of allLocalPages()) {
+    const url = `${baseUrl}${page.path}`
+    entries.set(url, {
+      url,
+      lastModified: new Date(LOCAL_UPDATED_AT),
       changeFrequency: 'monthly',
       priority: 0.85,
     })

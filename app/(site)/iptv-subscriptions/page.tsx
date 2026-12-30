@@ -1,4 +1,5 @@
 import JsonLd from "@/components/JsonLd";
+import LocalLinks from "@/components/LocalLinks";
 import { serviceSchema } from "@/lib/schema";
 import {
   BackToServicesLink,
@@ -201,6 +202,8 @@ export default function IptvSubscriptionsPage() {
         />
         <FaqList items={IPTV_FAQS} />
       </Panel>
+
+      <LocalLinks service="iptv" />
 
       <CtaPanel
         title="عايز تبدأ التفعيل أو تجدد اشتراكك؟"

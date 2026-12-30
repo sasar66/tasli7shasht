@@ -1,4 +1,5 @@
 import JsonLd from "@/components/JsonLd";
+import LocalLinks from "@/components/LocalLinks";
 import { serviceSchema } from "@/lib/schema";
 import {
   BackToServicesLink,
@@ -270,6 +271,8 @@ export default function TvRepairPage() {
         />
         <FaqList items={TV_FAQ_ITEMS} />
       </Panel>
+
+      <LocalLinks service="faults" />
 
       <CtaPanel
         title="شاشتك فيها عطل؟ ابعت لنا التفاصيل دلوقتي"

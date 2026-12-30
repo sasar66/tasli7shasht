@@ -1,5 +1,6 @@
 import { cacheLife } from 'next/cache'
 import { client } from '@/sanity/lib/client'
+import { allLocalPages } from '@/lib/local'
 import {
   LEGAL_LINKS,
   PHONE_DISPLAY,
@@ -53,6 +54,9 @@ async function buildLlmsContent(): Promise<string> {
       (service) =>
         `- [${service.title}](${baseUrl}${service.href}): ${service.description}`
     ),
+    '',
+    '## الخدمات حسب المنطقة',
+    ...allLocalPages().map((p) => `- [${p.name}](${baseUrl}${p.path}): ${p.content.description}`),
     '',
     '## المدونة والأدلة التقنية',
     `- [جميع مقالات المدونة](${baseUrl}/blog): شروحات هندسية وأدلة تشخيص أعطال الشاشات والأنظمة الذكية.`,

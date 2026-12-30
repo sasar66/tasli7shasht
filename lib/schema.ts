@@ -2,6 +2,7 @@
  * Schema.org structured data (JSON-LD) builders.
  * The site-wide business has no address; each area page adds its own branches.
  */
+import type { LocalPage } from "./local";
 import type { Area } from "./areas/types";
 import {
   PHONE_HREF,
@@ -104,6 +105,23 @@ export function serviceSchema(href: (typeof SERVICES)[number]["href"]): JsonLdOb
     },
     breadcrumbSchema([{ name: service.title, path: service.href }]),
   ];
+}
+
+/** Service offered in one area ("فني دش مصر الجديدة"). */
+export function localServiceSchema(page: LocalPage): JsonLdObject {
+  const url = getCanonicalUrl(page.path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: page.name,
+    serviceType: page.service.name,
+    description: page.content.description,
+    url,
+    image: getCanonicalUrl(page.image.src),
+    areaServed: { "@type": "Place", name: page.area.name },
+    provider: { "@id": BUSINESS_ID },
+  };
 }
 
 export function faqSchema(

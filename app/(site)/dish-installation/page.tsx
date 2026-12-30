@@ -1,4 +1,5 @@
 import JsonLd from "@/components/JsonLd";
+import LocalLinks from "@/components/LocalLinks";
 import { serviceSchema } from "@/lib/schema";
 import {
   BackToServicesLink,
@@ -202,6 +203,8 @@ export default function DishInstallationPage() {
           ))}
         </div>
       </Panel>
+
+      <LocalLinks service="dish" />
 
       <CtaPanel
         title="الإشارة بتقطع أو محتاج تركب دش جديد؟ كلمنا دلوقتي"

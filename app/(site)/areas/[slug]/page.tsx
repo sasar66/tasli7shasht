@@ -15,6 +15,7 @@ import {
   cardStyles,
 } from "@/components/ui";
 import AreaCard from "@/components/AreaCard";
+import { allLocalPages } from "@/lib/local";
 import { AREAS, getArea, getNearbyAreas } from "@/lib/areas";
 import { areaSearchFaqs, areaSearchSections } from "@/lib/areas/seo";
 import { areaSchema } from "@/lib/schema";
@@ -62,6 +63,7 @@ export default async function AreaPage({
   const whatsappMessage = `مرحبًا، أنا من ${area.name} وأرغب في الاستفسار عن خدمة صيانة / تركيب.`;
   const [firstSection, ...restSections] = area.sections;
   const nearby = getNearbyAreas(area);
+  const localPages = allLocalPages().filter((p) => p.area.slug === area.slug);
   const searchSections = areaSearchSections(area);
   const faqs = [...area.faqs, ...areaSearchFaqs(area)];
 
@@ -233,6 +235,17 @@ export default async function AreaPage({
           ))}
         </div>
       </Panel>
+
+      {localPages.length > 0 && (
+        <Panel>
+          <SectionHeading badge="تفاصيل أكتر" title={`خدماتنا في ${area.name}`} />
+          <div className="flex flex-wrap gap-3">
+            {localPages.map((p) => (
+              <Link key={p.path} href={p.path} title={p.name} className={buttonStyles.ghost}>{p.name}</Link>
+            ))}
+          </div>
+        </Panel>
+      )}
 
       {nearby.length > 0 && (
         <Panel>

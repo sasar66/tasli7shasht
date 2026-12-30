@@ -1,4 +1,5 @@
 import JsonLd from "@/components/JsonLd";
+import LocalLinks from "@/components/LocalLinks";
 import { serviceSchema } from "@/lib/schema";
 import {
   BackToServicesLink,
@@ -103,6 +104,8 @@ export default function CamerasInstallationPage() {
           </div>
         </Panel>
       ))}
+
+      <LocalLinks service="cameras" />
 
       <CtaPanel
         title="محتاج تركّب كاميرات لبيتك أو محلك؟"
